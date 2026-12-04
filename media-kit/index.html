@@ -389,6 +389,16 @@
     border: 2px solid var(--red);
     background: #fff8f7;
   }
+  .press-list li.featured .award-link { text-decoration: underline; }
+  .press-list li.featured .award-photos { margin: 0.75rem 0 0; }
+  .press-list li.featured .award-photo-grid { display: grid; gap: 0.75rem; }
+  @media (min-width: 721px) {
+    .press-list li.featured .award-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .press-list li.featured .award-photos figcaption {
+    margin-top: 0.5rem; font-size: 0.82rem; color: #444;
+  }
+
   html { overflow-x: hidden; }
 </style>
 </head>
@@ -798,8 +808,22 @@
       <ul class="press-list">
         <li class="featured">
           <span class="outlet">2026 FACT Champions · Pay It Forward Award</span>
-          <span class="desc">Love Forward Foundation received a $10,000 Pay It Forward Award through the Family and Children's Trust Fund of Virginia's 40th Anniversary FACT Champions initiative. Love Forward Foundation was selected by Champion for Children Charlé McCauley in recognition of its work supporting children, caregivers, and families impacted by parental incarceration.</span>
-          <span class="when">October 1, 2026 · Virginia Museum of History &amp; Culture, Richmond</span>
+          <span class="desc">Love Forward Foundation received a $10,000 Pay It Forward Award through the Family and Children's Trust Fund of Virginia (FACT) 40th Anniversary FACT Champions initiative. Champion for Children Charlé McCauley selected Love Forward Foundation, which FACT described as a statewide nonprofit dedicated to supporting children, adult children, and caregivers impacted by parental incarceration.</span>
+          <span class="desc"><a class="award-link" href="https://www.fact.virginia.gov/fact-champions-direct-40000-to-virginia-nonprofits-working-to-prevent-family-violence/" target="_blank" rel="noopener noreferrer">FACT Champions Direct $40,000 to Virginia Nonprofits Working to Prevent Family Violence</a></span>
+          <span class="when">Recognized October 1, 2026 · FACT of Virginia 40th Anniversary Celebration · Virginia Museum of History &amp; Culture, Richmond</span>
+          <figure class="award-photos">
+            <div class="award-photo-grid">
+              <picture>
+                <source srcset="assets/fact-award-outdoor.webp" type="image/webp" />
+                <img src="assets/fact-award-outdoor.jpg" width="1200" height="1600" loading="lazy" alt="Keisha Nicholson, founder of Love Forward Foundation, standing on a downtown street and holding a ceremonial $10,000 Pay It Forward Award check from the Family and Children's Trust Fund of Virginia, dated December 2, 2026." />
+              </picture>
+              <picture>
+                <source srcset="assets/fact-award-group.webp" type="image/webp" />
+                <img src="assets/fact-award-group.jpg" width="1599" height="1279" loading="lazy" alt="Keisha Nicholson, founder of Love Forward Foundation, standing with two representatives of the Family and Children's Trust Fund of Virginia and holding a ceremonial $10,000 Pay It Forward Award check dated December 2, 2026." />
+              </picture>
+            </div>
+            <figcaption>Keisha Nicholson, founder of Love Forward Foundation, with the ceremonial $10,000 Pay It Forward Award check dated December 2, 2026, from the FACT Board of Trustees.</figcaption>
+          </figure>
         </li>
         <li>
           <span class="outlet">WMRA</span>
