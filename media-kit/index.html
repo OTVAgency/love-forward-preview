@@ -389,6 +389,14 @@
     border: 2px solid var(--red);
     background: #fff8f7;
   }
+  .press-list li.featured.has-thumb { grid-template-columns: 1fr; gap: 12px; justify-items: start; }
+  @media (min-width: 721px) {
+    .press-list li.featured.has-thumb { grid-template-columns: 9rem 1fr; align-items: center; gap: 18px; }
+  }
+  .award-thumb-copy { display: grid; gap: 4px; }
+  .award-thumb { display: block; width: 7.5rem; }
+  @media (min-width: 721px) { .award-thumb { width: 9rem; } }
+  .award-thumb img { display: block; width: 100%; height: auto; border-radius: 8px; }
   .press-list li.featured .award-link { text-decoration: underline; }
   .press-list li.featured .award-photos { margin: 0.75rem 0 0; }
   .press-list li.featured .award-photo-grid { display: grid; gap: 0.75rem; }
@@ -806,11 +814,17 @@
 
       <h3 style="margin-bottom:12px;">Recognition &amp; as seen in</h3>
       <ul class="press-list">
-        <li class="featured">
-          <span class="outlet">WMRA</span>
-          <span class="desc"><a class="award-link" href="https://www.wmra.org/2026-12-08/staunton-nonprofit-receives-10-000-to-support-families-with-incarcerated-parents" target="_blank" rel="noopener noreferrer">Staunton nonprofit receives $10,000 to support families with incarcerated parents</a></span>
-          <span class="desc">The Love Forward Foundation received a $10,000 Pay It Forward Award from Virginia's Family and Children's Trust Fund to support families affected by parental incarceration.</span>
-          <span class="when">Dec 8, 2026 · wmra.org</span>
+        <li class="featured has-thumb">
+          <picture class="award-thumb">
+            <source srcset="assets/fact-award-outdoor.webp" type="image/webp" />
+            <img src="assets/fact-award-outdoor.jpg" width="1200" height="1600" loading="lazy" alt="Keisha Nicholson, founder of Love Forward Foundation, standing on a downtown street and holding a ceremonial $10,000 check." />
+          </picture>
+          <div class="award-thumb-copy">
+            <span class="outlet">WMRA</span>
+            <span class="desc"><a class="award-link" href="https://www.wmra.org/2026-12-08/staunton-nonprofit-receives-10-000-to-support-families-with-incarcerated-parents" target="_blank" rel="noopener noreferrer">Staunton nonprofit receives $10,000 to support families with incarcerated parents</a></span>
+            <span class="desc">The Love Forward Foundation received a $10,000 Pay It Forward Award from Virginia's Family and Children's Trust Fund to support families affected by parental incarceration.</span>
+            <span class="when">Dec 8, 2026 · wmra.org</span>
+          </div>
         </li>
         <li>
           <span class="outlet">WMRA</span>
