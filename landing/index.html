@@ -315,7 +315,12 @@
   }
   .band .chip { background: var(--white); }
 
-  .press-scroll-head { display: flex; align-items: center; justify-content: space-between; }
+  .press-section { container-type: inline-size; }
+  .press-scroll-head, .press-list {
+    width: min(68rem, 100cqw);
+    margin-left: calc(50% - min(68rem, 100cqw) / 2);
+  }
+  .press-scroll-head { padding-inline: 1.25rem; display: flex; align-items: center; justify-content: space-between; }
   .press-scroll-nav { display: none; gap: 0.5rem; margin-bottom: 0.35rem; }
   .press-scroll-btn {
     display: grid; place-items: center;
@@ -338,18 +343,20 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    scroll-padding-left: 0;
+    scroll-padding-inline: 1.25rem;
   }
   .press-list:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
   .press-list li {
     display: flex;
-    flex: 0 0 80%;
+    flex: 0 0 auto;
+    width: clamp(17rem, 36cqw, 22rem);
     min-width: 0;
     scroll-snap-align: start;
   }
+  .press-list > li:first-child { margin-left: 1.25rem; }
+  .press-list > li:last-child { margin-right: 1.25rem; }
   @media (min-width: 640px) {
     .press-scroll-nav { display: flex; }
-    .press-list li { flex-basis: 36%; }
   }
   .press-list a {
     flex: 1;
@@ -606,7 +613,7 @@
     </div>
   </section>
 
-  <section class="band">
+  <section class="band press-section">
     <div class="wrap">
       <p class="section-label">Recognition &amp; press</p>
       <h2>In the news</h2>
@@ -713,8 +720,9 @@
 
     function updateButtons() {
       const end = row.scrollWidth - row.clientWidth;
-      buttons[0].disabled = row.scrollLeft <= 1;
-      buttons[1].disabled = row.scrollLeft >= end - 1;
+      const inset = 21;
+      buttons[0].disabled = row.scrollLeft <= inset;
+      buttons[1].disabled = row.scrollLeft >= end - inset;
     }
 
     buttons.forEach(button => {
