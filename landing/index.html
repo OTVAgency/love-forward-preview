@@ -315,15 +315,52 @@
   }
   .band .chip { background: var(--white); }
 
+  .press-section { container-type: inline-size; }
+  .press-scroll-head, .press-list {
+    width: min(68rem, 100cqw);
+    margin-left: calc(50% - min(68rem, 100cqw) / 2);
+  }
+  .press-scroll-head { padding-inline: 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+  .press-scroll-nav { display: none; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .press-scroll-btn {
+    display: grid; place-items: center;
+    width: 2.25rem; height: 2.25rem;
+    border: 1px solid var(--grey-line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .press-scroll-btn:hover:enabled { color: var(--red); border-color: var(--red); }
+  .press-scroll-btn:disabled { opacity: 0.35; cursor: default; }
+
   .press-list {
     list-style: none;
-    display: grid; gap: 0.85rem;
-    grid-template-columns: 1fr;
+    display: flex; gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 1.25rem;
   }
+  .press-list:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .press-list li {
+    display: flex;
+    flex: 0 0 auto;
+    width: clamp(17rem, 36cqw, 22rem);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .press-list > li:first-child { margin-left: 1.25rem; }
+  .press-list > li:last-child { margin-right: 1.25rem; }
   @media (min-width: 640px) {
-    .press-list { grid-template-columns: repeat(2, 1fr); }
+    .press-scroll-nav { display: flex; }
   }
   .press-list a {
+    flex: 1;
+    min-width: 0;
     display: grid;
     grid-template-columns: 7.75rem 1fr;
     align-items: stretch;
@@ -576,7 +613,7 @@
     </div>
   </section>
 
-  <section class="band">
+  <section class="band press-section">
     <div class="wrap">
       <p class="section-label">Recognition &amp; press</p>
       <h2>In the news</h2>
@@ -592,8 +629,14 @@
           <span class="when">Dec 8, 2026 · wmra.org</span>
         </div>
       </div>
-      <p class="section-label" style="margin-top:0.5rem;">As seen in</p>
-      <ul class="press-list">
+      <div class="press-scroll-head">
+        <p class="section-label" style="margin-top:0.5rem;">As seen in</p>
+        <div class="press-scroll-nav">
+          <button type="button" class="press-scroll-btn" data-dir="-1" aria-label="Previous press items">&#8249;</button>
+          <button type="button" class="press-scroll-btn" data-dir="1" aria-label="Next press items">&#8250;</button>
+        </div>
+      </div>
+      <ul class="press-list" tabindex="0" role="region" aria-label="As seen in">
         <li>
           <a class="no-thumb" href="https://www.fact.virginia.gov/fact-champions-direct-40000-to-virginia-nonprofits-working-to-prevent-family-violence/" rel="noopener noreferrer" target="_blank">
             <span class="press-copy">
@@ -670,5 +713,38 @@
       </div>
     </div>
   </footer>
+<script>
+  (() => {
+    const row = document.querySelector('.press-list');
+    const buttons = document.querySelectorAll('.press-scroll-btn');
+
+    function updateButtons() {
+      const end = row.scrollWidth - row.clientWidth;
+      const inset = 21;
+      buttons[0].disabled = row.scrollLeft <= inset;
+      buttons[1].disabled = row.scrollLeft >= end - inset;
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const dir = Number(button.dataset.dir);
+        row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: 'smooth' });
+      });
+    });
+
+    row.addEventListener('keydown', event => {
+      if (event.target !== row || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const dir = event.key === 'ArrowRight' ? 1 : -1;
+      const [firstCard, secondCard] = row.children;
+      const step = secondCard.offsetLeft - firstCard.offsetLeft;
+      row.scrollBy({ left: dir * step, behavior: 'smooth' });
+    });
+
+    row.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+  })();
+</script>
 </body>
 </html>
